@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="../trabalho final/css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organizador de Estudos de Ana Laura Poletto</title>
+</head>
+<body>
+  <header>
+    <h1>Organizador de Estudos</h1>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#tarefas">Tarefas</a>
+      <a href="#cronometro">Cronômetro</a>
+      <a href="#notas">Notas</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <button id="botao-tema">Modo escuro</button>
+  </header>
+  <main>
+    <div class="pagina" id="pg-inicio">
+    <section class="destaque">
+      <h2 id="saudacao">Olá!</h2>
+      <p>Organize seus estudos em um só lugar.</p>
+    </section>
+    <div class="grade">
+      <div class="cartao"><strong id="resumo-pendentes">0</strong><span>tarefas pendentes</span></div>
+      <div class="cartao"><strong id="resumo-ciclos">0</strong><span>ciclos de foco</span></div>
+      <div class="cartao"><strong id="resumo-media">-</strong><span>média geral</span></div>
+      <div class="cartao"><strong id="resumo-quiz">-</strong><span>recorde no quiz</span></div>
+    </div>
+    <section>
+      <h2>O que você pode fazer</h2>
+      <p><a href="#tarefas">Tarefas:</a> cadastrar com prazo e prioridade.</p>
+      <p><a href="#cronometro">Cronômetro:</a> estudar em ciclos de foco e pausa.</p>
+      <p><a href="#notas">Notas:</a> calcular médias por matéria.</p>
+      <p><a href="#quiz">Quiz:</a> testar o que sabe sobre programação web.</p>
+    </section>
+    </div>
+    <div class="pagina" id="pg-tarefas">
+    <section>
+      <h2>Nova tarefa</h2>
+      <form id="form-tarefa">
+        <label for="titulo">Tarefa</label>
+        <input type="text" id="titulo" required>
+        <label for="prazo">Prazo (opcional)</label>
+        <input type="date" id="prazo">
+        <label for="prioridade">Prioridade</label>
+        <select id="prioridade">
+          <option value="baixa">Baixa</option>
+          <option value="media" selected>Média</option>
+          <option value="alta">Alta</option>
+        </select>
+        <button type="submit">Adicionar</button>
+      </form>
+    </section>
+    <section>
+      <h2>Minhas tarefas</h2>
+      <div class="filtros">
+        <button data-filtro="todas" class="ativo">Todas</button>
+        <button data-filtro="pendentes">Pendentes</button>
+        <button data-filtro="concluidas">Concluídas</button>
+      </div>
+      <ul id="lista-tarefas"></ul>
+      <p id="vazio">Nenhuma tarefa aqui.</p>
+    </section>
+    </div>
+    <div class="pagina" id="pg-cronometro">
+    <section class="centro">
+      <h2 id="modo">Foco</h2>
+      <p id="tempo">25:00</p>
+      <progress id="barra" max="100" value="0"></progress>
+      <div>
+        <button id="iniciar">Iniciar</button>
+        <button id="zerar">Zerar</button>
+        <button id="trocar">Trocar foco/pausa</button>
+      </div>
+      <label for="min-foco">Minutos de foco</label>
+      <input type="number" id="min-foco" min="1" max="90" value="25">
+      <label for="min-pausa">Minutos de pausa</label>
+      <input type="number" id="min-pausa" min="1" max="30" value="5">
+      <p>Ciclos concluídos: <strong id="ciclos">0</strong></p>
+    </section>
+    </div>
+    <div class="pagina" id="pg-notas">
+    <section>
+      <h2>Calculadora de média</h2>
+      <form id="form-nota">
+        <label for="materia">Matéria</label>
+        <input type="text" id="materia" required>
+        <label for="n1">Nota 1</label>
+        <input type="number" id="n1" min="0" max="10" step="0.1" required>
+        <label for="n2">Nota 2</label>
+        <input type="number" id="n2" min="0" max="10" step="0.1" required>
+        <button type="submit">Calcular e salvar</button>
+      </form>
+    </section>
+    <section>
+      <h2>Boletim</h2>
+      <table>
+        <thead><tr><th>Matéria</th><th>Média</th><th>Situação</th><th></th></tr></thead>
+        <tbody id="tabela-notas"></tbody>
+      </table>
+      <p>Aprovado com média 6 ou mais.</p>
+    </section>
+    </div>
+    <div class="pagina" id="pg-quiz">
+    <section>
+      <h2 id="pergunta"></h2>
+      <p id="progresso-quiz"></p>
+      <div id="opcoes"></div>
+      <p id="retorno"></p>
+      <button id="proxima" hidden>Próxima</button>
+    </section>
+    </div>
+    <div class="pagina" id="pg-contato">
+    <section>
+      <h2>Fale conosco</h2>
+      <form id="form-contato" novalidate>
+        <label for="nome">Nome</label>
+        <input type="text" id="nome">
+        <label for="email">E-mail</label>
+        <input type="email" id="email">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" rows="4"></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+      <p id="resposta"></p>
+    </section>
+    </div>
+  </main>
+  <footer>
+    <p>Trabalho Final - HTML, CSS e JavaScript</p>
+  </footer>
+  <script src="../trabalho final/js/codigo.js"></script>
+
+</body>
+</html>
